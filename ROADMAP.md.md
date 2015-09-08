@@ -1,0 +1,3 @@
+- [ ] Elaborate tensor synthesis.
+- [ ] Send particle emitter to Engineering.
+- [x] Uncover algae generator.
