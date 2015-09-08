@@ -1,20 +1,20 @@
 ### Existing resources to check against [acceptance criteria](https://github.com/chef/chef-provisioning-aws/blob/master/CONTRIBUTING.md)
 
-- [ ] EC2 Instances - TDI-9
+- [ ] EC2 Instances
 - [ ] EC2 AMIs
 - [ ] EBS Volumes
-- [ ] Security Groups - TDI-6
+- [ ] Security Groups
 - [ ] EIPs
-- [ ] Key Pairs - TDI-7
+- [ ] Key Pairs
 - [ ] Launch Configurations
 - [ ] Auto Scaling Groups
-- [ ] VPCs - TDI-4
-- [ ] Subnets - TDI-5
+- [ ] VPCs
+- [ ] Subnets
 - [ ] Route Tables
-- [ ] Internet Gateways - TDI-4
+- [ ] Internet Gateways
 - [ ] DHCP Option Sets
 - [ ] Network ACLs
-- [ ] S3 Buckets - TDI-8
+- [ ] S3 Buckets
 - [ ] RDS Instances
 - [ ] Elasticache
 - [ ] CloudSearch
@@ -22,9 +22,15 @@
 - [ ] SNS
 
 ### Resources in flight
-- [ ] ELBs (including health checks) - TDI-1
-- [ ] Route53 Zones - TDI-2
-- [ ] Route53 Records - TDI-3
+- [ ] ELBs (including health checks)
+- [ ] Route53 Zones
+  - [x] Comment
+  - [ ] Health Checks
+  - [ ] Tags
+  - [ ] VPCs?
+  - [ ] Delegation Sets?
+
+- [ ] Route53 Records
 
 ### Resources not started yet
 - [ ] EBS Snapshots
@@ -33,7 +39,7 @@
 - [ ] Virtual Private Gateways
 - [ ] IAM Users
 - [ ] IAM Groups
-- [ ] IAM Policies - TDI-10
+- [ ] IAM Policies
 - [ ] IAM Roles
 - [ ] CloudFront
 - [ ] CloudWatch
