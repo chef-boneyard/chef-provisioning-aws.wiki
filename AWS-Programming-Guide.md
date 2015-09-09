@@ -33,7 +33,7 @@ Your provider will implement hook methods corresponding to actions. `chef-provis
 
 - `destroy_aws_object` - Destroy the AWS object and delete any managed entry (i.e. data bag) item. Return value doesn't seem to matter.
 
-### `aws_driver.rb`
+#### `aws_driver.rb`
 
 Add your resource file to the list of `require`s:
 
@@ -41,4 +41,4 @@ Add your resource file to the list of `require`s:
 require "chef/resource/aws_sns_topic"
 ```
 
-### `driver.rb`
+#### `driver.rb`
