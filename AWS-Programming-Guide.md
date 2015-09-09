@@ -5,10 +5,15 @@
 You must(?) declare the AWS SDK object to which your object corresponds:
 
 ```ruby
-aws_sdk_type ::Aws::Route53::Types::HostedZone, load_provider: false
+aws_sdk_type ::Aws::Route53::Types::HostedZone
 ```
 
-(`load_provider: false` allows to put the resource and provider code in the same file under `resource/`.)
+`aws_sdk_type` takes several options in a hash:
+
+- `:load_provider => [Boolean]` - Don't load a separate provider file, allowing you to defined your provider code in a single file under `resource`. Default: `true`.
+- `:id => [AWS SDK object field name]` - Method on the AWS SDK object which retrieves the AWS-side ID. Default: `:id`.
+- `:backcompat_data_bag_name => [String]` - ?
+- `:managed_entry_id_name => [String]` - ?
 
 Your resource must have an `aws_object` method which returns your corresponding AWS SDK object.
 
