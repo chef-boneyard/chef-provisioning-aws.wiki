@@ -29,9 +29,13 @@ Your provider will implement hook methods corresponding to actions. `chef-provis
 
 - `create_aws_object` - Obviously, create the AWS object itself. *This method must return the actual AWS SDK object.*
 
-- `update_aws_object`- Update the object if it already exists. Return value doesn't seem to matter.
+- `update_aws_object(aws_sdk_object)`- Update the object if it already exists. Return value doesn't matter.
 
-- `destroy_aws_object` - Destroy the AWS object and delete any managed entry (i.e. data bag) item. Return value doesn't seem to matter.
+- `destroy_aws_object(aws_sdk_object)` - Destroy the AWS object and delete any managed entry (i.e. data bag) item that isn't handled automatically. Return value doesn't matter.
+
+#### Managed Entries
+
+There are possible variations here, but in the most common case of running with a Chef Server (including local mode/`chef-client -z`), Chef Provisioning will automatically store important information about your resource (like its AWS ID) in a data bag keyed on the resource's `name`, and will automatically update and delete that information if the resource changes.
 
 #### `aws_driver.rb`
 
