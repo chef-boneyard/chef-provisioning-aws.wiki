@@ -2,7 +2,7 @@
 
 #### Resource
 
-You must(?) declare the AWS SDK object to which your object corresponds:
+You must (in general) declare the AWS SDK object to which your object corresponds:
 
 ```ruby
 aws_sdk_type ::Aws::Route53::Types::HostedZone
