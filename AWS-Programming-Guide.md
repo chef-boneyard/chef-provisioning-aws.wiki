@@ -46,3 +46,30 @@ require "chef/resource/aws_sns_topic"
 ```
 
 #### `driver.rb`
+
+### Testing Environment
+
+`chef-provisioning-aws` auto-generates RSpec matchers for your AWS object which will save a lot of repetitive matching and cleanup code. Take the following example:
+
+```ruby
+        it "creates a hosted zone with a RecordSet" do
+          expect_recipe {
+            aws_route53_hosted_zone "feegle.com" do
+              action :create
+              record_sets {
+                aws_route53_record_set "some-hostname CNAME" do
+                  rr_name "some-api-host.feegle.com"
+                  type "CNAME"
+                  ttl 3600
+                  resource_records [{ value: "some-other-host"}]
+                end
+              }
+            end
+          }.to create_an_aws_route53_hosted_zone("feegle.com",
+                                                 resource_record_sets: [{}, {}, { ttl: 3600 }])
+        end
+```
+
+- `create_an_aws_route53_hosted_zone` converges the recipe and allows you to examine the resulting SDK object in depth.
+    - When it's done, it will call your resource's `:destroy` action. Since we assume SDK calls succeed if there's no error, this more or less tests your `:destroy` for you.
+- `{}` acts as a wildcard on the first 2 elements of the array returned by `resource_record_sets`: because they list no fields to check against the Route 53 SDK object, nothing is checked.
