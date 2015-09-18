@@ -29,9 +29,11 @@ Your provider will implement hook methods corresponding to actions. `chef-provis
 
 - `create_aws_object` - Obviously, create the AWS object itself. *This method must return the actual AWS SDK object.*
 
-- `update_aws_object(aws_sdk_object)`- Update the object if it already exists. Return value doesn't matter.
+- `update_aws_object(aws_sdk_object)`- Update the object if it already exists. Return value:
+  - Many AWS objects cannot be updated, and you may destroy and re-create them instead; in that case, this method should return `[:replaced_aws_object, new_aws_object]` in order to correctly update the stored reference.
+  - Otherwise, the return value is ignored.
 
-- `destroy_aws_object(aws_sdk_object)` - Destroy the AWS object and delete any managed entry (i.e. data bag) item that isn't handled automatically. Return value doesn't matter.
+- `destroy_aws_object(aws_sdk_object)` - Destroy the AWS object and delete any managed entry (i.e. data bag) item that isn't handled automatically. Return value is ignored.
 
 #### Managed Entries
 
