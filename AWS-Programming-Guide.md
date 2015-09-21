@@ -75,3 +75,4 @@ require "chef/resource/aws_sns_topic"
 - `create_an_aws_route53_hosted_zone` converges the recipe and allows you to examine the resulting SDK object in depth.
     - When it's done, it will call your resource's `:destroy` action. Since we assume SDK calls succeed if there's no error, this more or less tests your `:destroy` for you.
 - `{}` acts as a wildcard on the first 2 elements of the array returned by `resource_record_sets`: because they list no fields to check against the Route 53 SDK object, nothing is checked.
+- To enable this matching, add your AWS object type (`ELB`, `Route53`) to the array appended to `DeepMatcher::MatchableObject.matchable_classes` in `spec/aws_support.rb`.
