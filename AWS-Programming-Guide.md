@@ -10,10 +10,11 @@ aws_sdk_type ::Aws::Route53::Types::HostedZone
 
 `aws_sdk_type` takes several options in a hash:
 
-- `:load_provider => [Boolean]` - Don't load a separate provider file, allowing you to defined your provider code in a single file under `resource`. Default: `true`.
+- `:load_provider => [Boolean]` - ?
 - `:id => [AWS SDK object field name]` - Method on the AWS SDK object which retrieves the AWS-side ID. Default: `:id`.
 - `:backcompat_data_bag_name => [String]` - ?
 - `:managed_entry_id_name => [String]` - ?
+- `:option_names => [Array]` - ?
 
 Your resource must have an `aws_object` method which returns your corresponding AWS SDK object.
 
