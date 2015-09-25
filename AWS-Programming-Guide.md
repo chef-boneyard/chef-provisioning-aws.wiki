@@ -14,7 +14,7 @@ aws_sdk_type ::Aws::Route53::Types::HostedZone
 - `:id => [AWS SDK object field name]` - Method on the AWS SDK object which retrieves the AWS-side ID. Default: `:id`.
 - `:backcompat_data_bag_name => [String]` - ?
 - `:managed_entry_id_name => [String]` - ?
-- `:option_names => [Array]` - ?
+- `:option_names => [Array]` - This corresponds to the keys that will be automatically converted from resource name to aws id from the `lookup_options` method.  By default it provides the snake-cased resource name and the snake-cased resource name with its `:id` field appended.  For example, the `AwsSubnet` will get option names of `subnet` and `subnet_id` (because its id field is `:id`).  When a hash contains a top level key of `subnet` or `subnet_id` and the `lookup_options` method is called on this, it will convert `'my_subnet_resource'` to `'subnet-123456'`.  `lookup_options(subnet_id: 'my_subnet_resource') == {subnet_id: 'subnet-123456'}`.
 
 Your resource must have an `aws_object` method which returns your corresponding AWS SDK object.
 
@@ -23,6 +23,16 @@ One of your resource attributes must be marked as the `aws_id_attribute`:
 ```ruby
 attribute :aws_route53_zone_id, kind_of: String, aws_id_attribute: true
 ```
+
+If your resource as an `AWSResourceWithEntry` this `aws_id_attribute` _must_ have a lazy default that converts the resource name to the id.  For example,
+
+```ruby
+attribute :volume_id, kind_of: String, aws_id_attribute: true, default: lazy {
+  name =~ /^vol-[a-f0-9]{8}$/ ? name : nil
+}
+```
+
+This is required because the `ManagedEntry` magic links the resource name to the aws object identifier.  During the lookup phase the magic creates resources with names like `"vol-123456"` and uses these to find AWS objects.  If there is not a lazy default converting the `name` to the `aws_id_attribute` this magic breaks.
 
 #### Provider
 
