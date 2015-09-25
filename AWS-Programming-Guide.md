@@ -14,7 +14,7 @@ aws_sdk_type ::Aws::Route53::Types::HostedZone
 - `:id => [AWS SDK object field name]` - Method on the AWS SDK object which retrieves the AWS-side ID. Default: `:id`.
 - `:backcompat_data_bag_name => [String]` - ?
 - `:managed_entry_id_name => [String]` - ?
-- `:option_names => [Array]` - This corresponds to the keys that will be automatically converted from resource name to aws id from the `lookup_options` method.  By default it provides the snake-cased resource name and the snake-cased resource name with its `:id` field appended.  For example, the `AwsSubnet` will get option names of `subnet` and `subnet_id` (because its id field is `:id`).  When a hash contains a top level key of `subnet` or `subnet_id` and the `lookup_options` method is called on this, it will convert `'my_subnet_resource'` to `'subnet-123456'`.  `lookup_options(subnet_id: 'my_subnet_resource') == {subnet_id: 'subnet-123456'}`.
+- `:option_names => [Array]` - This corresponds to the keys that will be automatically converted from resource name to aws id from the [`lookup_options`](https://github.com/chef/chef-provisioning-aws#lookup_options) method.  By default it provides the snake-cased resource name and the snake-cased resource name with its `:id` field appended.  For example, the `AwsSubnet` will get option names of `subnet` and `subnet_id` (because its id field is `:id`).  When a hash contains a top level key of `subnet` or `subnet_id` and the `lookup_options` method is called on this, it will convert `'my_subnet_resource'` to `'subnet-123456'`.  `lookup_options(subnet_id: 'my_subnet_resource') == {subnet_id: 'subnet-123456'}`.
 
 Your resource must have an `aws_object` method which returns your corresponding AWS SDK object.
 
