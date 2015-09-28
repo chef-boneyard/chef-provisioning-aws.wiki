@@ -40,7 +40,7 @@ Your provider will implement hook methods corresponding to actions. `chef-provis
 
 - `create_aws_object` - Obviously, create the AWS object itself. *This method must return the actual AWS SDK object.*
 
-- `update_aws_object(aws_sdk_object)`- Update the object if it already exists. Return value:
+- `update_aws_object(aws_sdk_object)`- Update the object if it already exists. **Your code should _not_ be in a `converge_by` block.** If it is, the `be_idempotent` RSpec matcher will always report that your resource has been updated, and fail.
   - Many AWS objects cannot be updated, and you may destroy and re-create them instead; in that case, this method should return `[:replaced_aws_object, new_aws_object]` in order to correctly update the stored reference.
   - Otherwise, the return value is ignored.
 
